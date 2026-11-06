@@ -35,6 +35,8 @@ function __upgrade_opt_repos
         git -C $dir fetch --prune --force
         and git -C $dir pull --rebase --autostash
         or set -a failed $dir
+
+        __upgrade_branch_notice $dir
     end
 
     if set -q failed[1]
@@ -42,5 +44,27 @@ function __upgrade_opt_repos
         echo ":: Failed to update: $failed"
         set_color normal
         return 1
+    end
+end
+
+# Print a [notice] when the checked-out branch isn't the remote's default branch
+function __upgrade_branch_notice --argument-names dir
+    set -l branch (git -C $dir branch --show-current)
+    test -n "$branch"; or set branch "(detached HEAD)"
+
+    set -l remote (git -C $dir config branch.$branch.remote; or echo origin)
+    set -l default_ref (git -C $dir symbolic-ref --quiet --short refs/remotes/$remote/HEAD 2>/dev/null)
+    if test -z "$default_ref"
+        # remote HEAD not recorded locally yet; ask the remote once and store it
+        git -C $dir remote set-head $remote --auto >/dev/null 2>&1
+        set default_ref (git -C $dir symbolic-ref --quiet --short refs/remotes/$remote/HEAD 2>/dev/null)
+    end
+    test -n "$default_ref"; or return 0
+
+    set -l default (string replace -- "$remote/" "" $default_ref)
+    if test "$branch" != "$default"
+        set_color yellow
+        echo "[notice] "(basename $dir)" is on '$branch', not the default branch '$default'"
+        set_color normal
     end
 end
