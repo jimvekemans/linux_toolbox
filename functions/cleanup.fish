@@ -15,7 +15,9 @@ function cleanup --description "Clean pacman/paru, cargo, go, trash, Zen cache a
     end
 
     set -l before (__cleanup_free)
-    sudo -v; or return 1
+    # Run a real command rather than `sudo -v`: with verifypw=all (the default),
+    # -v demands a password unless *every* sudoers entry is NOPASSWD
+    sudo true; or return 1
 
     # --- pacman / paru ---
     __cleanup_step "Removing stale pacman download dirs"
