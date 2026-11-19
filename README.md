@@ -17,3 +17,9 @@ for f in ~/Documents/fish-maintenance/functions/*.fish
     source $f
 end
 ```
+
+## Other setups
+
+- [`tmux/`](tmux/README.md): tmux config with mouse support, VS Code-style keys, status bar theme and git overview (`tmux/install.sh`).
+- [`desktop-widget/`](desktop-widget/README.md): system stats card on the desktop background (CPU/GPU/RAM/disks/network/last update), fed by `sysinfo.sh` JSON.
+
