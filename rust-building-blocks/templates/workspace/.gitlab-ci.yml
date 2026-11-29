@@ -1,0 +1,34 @@
+stages: [check, test, release]
+
+default:
+  image: rust:latest        # adjust to the team's mirror or a pinned toolchain image
+  before_script:
+    - rustup component add rustfmt clippy
+  cache:
+    key: cargo-$CI_COMMIT_REF_SLUG
+    paths: [target/, .cargo/registry/]
+
+fmt:
+  stage: check
+  script: cargo fmt --all -- --check
+
+clippy:
+  stage: check
+  script: cargo clippy --workspace --all-targets -- -D warnings
+
+test:
+  stage: test
+  script: cargo test --workspace
+
+# Weekly prebuilt release binary for the team (they do not build from source).
+release-binary:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - cargo build --release --workspace --features "${RELEASE_FEATURES:-}"
+  artifacts:
+    paths:
+      - target/release/<bin-name>
+    expire_in: 90 days

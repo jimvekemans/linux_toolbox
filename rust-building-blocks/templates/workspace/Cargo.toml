@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/*",   # kit-log, kit-config, kit-db, ...
+    "domains/*",  # orchestrator + handlers
+    "bins/*",     # thin entry points
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+# Add shared dependencies with `cargo add --workspace-dep`-style commands or by hand;
+# versions are chosen by `cargo add`, not pinned in this template.
+# [workspace.dependencies]
+
+[workspace.lints.rust]
+# unsafe is allowed, but every use needs `#[allow(unsafe_code)]` plus a `// SAFETY:` comment.
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = true          # compile time does not matter; smaller, faster binary
+codegen-units = 1
+strip = true
