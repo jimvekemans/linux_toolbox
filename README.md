@@ -22,4 +22,5 @@ end
 
 - [`tmux/`](tmux/README.md): tmux config with mouse support, VS Code-style keys, status bar theme and git overview (`tmux/install.sh`).
 - [`desktop-widget/`](desktop-widget/README.md): system stats card on the desktop background (CPU/GPU/RAM/disks/network/last update), fed by `sysinfo.sh` JSON.
+- [`retroarch/`](retroarch/README.md): performance-tuned RetroArch setup for NDS (`melonDS DS`), 3DS (`Azahar`), PS2 (`LRPS2`), and 8BitDo Ultimate 2C 2.4G (`retroarch/install.sh`).
 

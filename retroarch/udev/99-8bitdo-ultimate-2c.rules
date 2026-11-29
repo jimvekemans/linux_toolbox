@@ -1,0 +1,11 @@
+# 8BitDo Ultimate 2C Wireless (2.4G Dongle & Wired/BT modes) + uinput access
+# Idle dongle: 2dc8:301c | Active 2.4G XInput: 2dc8:310a / 2dc8:3106 | 2.4G DInput: 2dc8:301b | BT: 2dc8:310b
+
+# Ensure xpad binds immediately to 2.4G XInput product IDs if not already bound
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="2dc8", ATTRS{idProduct}=="310a", RUN+="/usr/bin/modprobe xpad", RUN+="/bin/sh -c 'echo 2dc8 310a > /sys/bus/usb/drivers/xpad/new_id 2>/dev/null || true'"
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="2dc8", ATTRS{idProduct}=="3106", RUN+="/usr/bin/modprobe xpad", RUN+="/bin/sh -c 'echo 2dc8 3106 > /sys/bus/usb/drivers/xpad/new_id 2>/dev/null || true'"
+
+# Grant low-latency udev / evdev / hidraw / uinput user access for RetroArch udev driver, rumble & M+KB bridge
+KERNEL=="uinput", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="input", ATTRS{idVendor}=="2dc8", ENV{ID_INPUT_JOYSTICK}=="1", MODE="0666", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="2dc8", MODE="0666", TAG+="uaccess"

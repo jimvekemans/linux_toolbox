@@ -1,0 +1,7 @@
+# Runs before systemd's 73-seat-late.rules so TAG+="uaccess" grants the active desktop user
+# immediate ACL access to uinput and mouse/keyboard/joystick event nodes for the M+KB bridge.
+KERNEL=="uinput", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_JOYSTICK}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", ATTRS{idVendor}=="2dc8", ENV{ID_INPUT_JOYSTICK}=="1", TAG+="uaccess"
